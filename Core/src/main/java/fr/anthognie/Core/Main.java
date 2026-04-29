@@ -29,7 +29,6 @@ public class Main extends JavaPlugin {
         getLogger().info("Call of Dusty [CORE]... Activation.");
 
         this.economyManager = new EconomyManager(this);
-        // initializeDatabase() retiré car on utilise des fichiers maintenant
         getLogger().info("EconomyManager initialisé.");
 
         this.itemConfigManager = new ItemConfigManager(this);
@@ -72,8 +71,7 @@ public class Main extends JavaPlugin {
     @Override
     public void onDisable() {
         if (economyManager != null) {
-            economyManager.saveAllData(); // Nouvelle méthode
-            // closeDatabase() retiré
+            economyManager.saveAllData();
         }
         getLogger().info("Call of Dusty [CORE] désactivé.");
     }
